@@ -159,23 +159,6 @@
   color: var(--color-neutral-700);
   transition: color var(--duration-base) var(--ease-out);
 }
-/* On tap or click release, after an 80ms pause: 200ms ease-out up, 200ms ease-in back down. Fill mode holds the rest position. */
-.tile__icon[data-bounce='true'] {
-  animation: icon-bounce 400ms 80ms both;
-}
-@keyframes icon-bounce {
-  0% {
-    transform: translateY(0);
-    animation-timing-function: var(--ease-out);
-  }
-  50% {
-    transform: translateY(-3px);
-    animation-timing-function: cubic-bezier(0.64, 0, 0.78, 0);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
 .tile[data-selected='true'] .tile__icon {
   color: var(--color-lavender-700);
 }
@@ -348,7 +331,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile__icon[data-bounce='true'],
   .choice[data-selected='true'] .level-bars__bar {
     animation: none;
   }

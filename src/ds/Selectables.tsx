@@ -1,8 +1,9 @@
-import { motion } from 'motion/react';
-import { useState, type ReactNode } from 'react';
+import { spring as createSpring } from 'motion';
+import { motion, useAnimate, useReducedMotion } from 'motion/react';
+import type { ReactNode } from 'react';
 import { PencilIcon } from './icons';
 import { Indicator } from './Indicator';
-import { itemVariants, spring } from './motion';
+import { easeInOut, itemVariants, spring } from './motion';
 
 /* ────────────────────────────────────────────────────────────────────────────
  * Selection surfaces used by the onboarding flow. Selection is shown by a
@@ -18,9 +19,15 @@ export interface OptionTileProps {
   onSelect: () => void;
 }
 
+const iconLiftMs = 240;
+const iconSettleMs = 340;
+const iconReleaseMs = iconLiftMs + iconSettleMs;
+const iconRestTransform = 'translateY(0px) scale(1)';
+const iconSettle = createSpring({ keyframes: [0, 1], duration: iconSettleMs, bounce: 0 });
+
 export function OptionTile({ icon, label, selected, onSelect }: OptionTileProps) {
-  // A release on an unselected tile bounces its icon. Each tap remounts the icon, so the bounce replays from rest.
-  const [taps, setTaps] = useState(0);
+  const [iconScope, animateIcon] = useAnimate<HTMLSpanElement>();
+  const reduceMotion = useReducedMotion();
 
   return (
     <motion.button
@@ -29,10 +36,16 @@ export function OptionTile({ icon, label, selected, onSelect }: OptionTileProps)
       aria-checked={selected}
       className="tile"
       data-selected={selected}
-      onClick={onSelect}
-      onTap={() => {
-        if (!selected && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-          setTaps((n) => n + 1);
+      onClick={(event) => {
+        onSelect();
+        if (!selected && !reduceMotion && event.detail > 0) {
+          animateIcon(iconScope.current, {
+            transform: [null, 'translateY(-3px) scale(1.025)', iconRestTransform],
+          }, {
+            duration: iconReleaseMs / 1000,
+            times: [0, iconLiftMs / iconReleaseMs, 1],
+            ease: [easeInOut, (progress) => iconSettle.next(progress * iconSettleMs).value],
+          });
         }
       }}
       variants={itemVariants}
@@ -40,7 +53,7 @@ export function OptionTile({ icon, label, selected, onSelect }: OptionTileProps)
       transition={spring.snappy}
     >
       <span className="tile__top">
-        <span key={taps} className="tile__icon" data-bounce={taps > 0}>
+        <span ref={iconScope} className="tile__icon" style={{ transform: iconRestTransform }}>
           {icon}
         </span>
         <Indicator type="radio" checked={selected} />

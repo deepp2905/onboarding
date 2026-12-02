@@ -1,7 +1,8 @@
 import type { Transition, Variants } from 'motion/react';
 
-/** Shared easing — matches --ease-out in tokens.css */
+/** Shared easing — matches the CSS tokens in tokens.css. */
 export const easeOut = [0.22, 1, 0.36, 1] as const;
+export const easeInOut = [0.65, 0, 0.35, 1] as const;
 
 /** Spring presets. Calm and refined: high damping, no visible overshoot except `pop`. */
 export const spring = {
