@@ -1,6 +1,19 @@
-import type { ReactNode, SVGProps } from 'react';
-
-/** Icons are lifted from the Paper file and drawn with currentColor so CSS can theme them. */
+import {
+  IconAffiliate,
+  IconBriefcase,
+  IconCamera,
+  IconChartBar,
+  IconCode,
+  IconFlask,
+  IconHeartbeat,
+  IconLanguage,
+  IconPencil,
+  IconPlant,
+  IconShape,
+  IconSpeakerphone,
+  type Icon,
+} from '@tabler/icons-react';
+import type { SVGProps } from 'react';
 
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -11,14 +24,6 @@ const strokeProps = {
   strokeLinecap: 'round',
   strokeLinejoin: 'round',
 } as const;
-
-function TopicSvg({ children, ...props }: IconProps) {
-  return (
-    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" {...props}>
-      <g {...strokeProps}>{children}</g>
-    </svg>
-  );
-}
 
 export type TopicIconName =
   | 'marketing'
@@ -34,76 +39,24 @@ export type TopicIconName =
   | 'science'
   | 'photography';
 
-const topicPaths: Record<TopicIconName, ReactNode> = {
-  marketing: (
-    <>
-      <path d="M5 13L12 13L27 6L27 24L12 18L5 18L5 13Z" />
-      <path d="M11 18L14 27H9L7 18M27 11L31 9M27 19L31 21" />
-    </>
-  ),
-  finance: <path d="M5 29H30M8 25V18M16 25V13M24 25V7M6 13L13 8L18 11L29 3" />,
-  coding: <path d="M11 9L3 17L11 25M25 9L33 17L25 25M21 5L15 29" />,
-  business: (
-    <>
-      <rect x="4" y="11" width="28" height="20" rx="3" />
-      <path d="M12 11V6H24V11M4 19C12 24 24 24 32 19M18 20V25" />
-    </>
-  ),
-  data: (
-    <>
-      <circle cx="18" cy="18" r="6" />
-      <circle cx="5" cy="6" r="3" />
-      <circle cx="30" cy="7" r="3" />
-      <circle cx="29" cy="30" r="3" />
-      <circle cx="6" cy="29" r="3" />
-      <path d="M8 9L14 14M23 14L28 9M22 23L27 28M14 22L8 27" />
-    </>
-  ),
-  writing: (
-    <>
-      <path d="M7 28L9 21L25 5L31 11L15 27L7 28Z" />
-      <path d="M21 9L27 15M6 33H30" />
-    </>
-  ),
-  languages: (
-    <>
-      <path d="M4 5H25V22H14L7 29V22H4V5Z" />
-      <path d="M12 11H21M16 8V11M13 11C13 15 17 18 21 19M20 11C20 15 16 18 12 19M26 26H32M29 22L25 32M29 22L33 32" />
-    </>
-  ),
-  growth: <path d="M18 32V17M18 23C6 25 4 17 5 12C12 11 18 14 18 23M18 18C18 8 25 4 32 5C33 12 28 19 18 18" />,
-  health: (
-    <>
-      <path d="M18 30C-5 17 6 2 18 11C30 2 41 17 18 30Z" />
-      <path d="M6 18H13L16 13L20 23L23 18H30" />
-    </>
-  ),
-  design: (
-    <>
-      <rect x="5" y="5" width="11" height="11" rx="2" />
-      <circle cx="26" cy="10.5" r="5.5" />
-      <path d="M5 30L11 20L17 30H5Z" />
-      <rect x="21" y="21" width="11" height="11" rx="5.5" />
-    </>
-  ),
-  science: (
-    <>
-      <path d="M13 4H23M15 4V14L6 29C5 31 7 33 9 33H27C29 33 31 31 30 29L21 14V4M10 24H26" />
-      <circle cx="17" cy="28" r="1" />
-      <circle cx="22" cy="20" r="1" />
-    </>
-  ),
-  photography: (
-    <>
-      <path d="M4 10H11L14 6H22L25 10H32V30H4V10Z" />
-      <circle cx="18" cy="20" r="7" />
-      <circle cx="28" cy="14" r="1" />
-    </>
-  ),
+const topicIcons: Record<TopicIconName, Icon> = {
+  marketing: IconSpeakerphone,
+  finance: IconChartBar,
+  coding: IconCode,
+  business: IconBriefcase,
+  data: IconAffiliate,
+  writing: IconPencil,
+  languages: IconLanguage,
+  growth: IconPlant,
+  health: IconHeartbeat,
+  design: IconShape,
+  science: IconFlask,
+  photography: IconCamera,
 };
 
 export function TopicIcon({ name, ...props }: IconProps & { name: TopicIconName }) {
-  return <TopicSvg {...props}>{topicPaths[name]}</TopicSvg>;
+  const TopicGlyph = topicIcons[name];
+  return <TopicGlyph size={36} stroke={1.25} aria-hidden="true" {...props} />;
 }
 
 export function ArrowRightIcon(props: IconProps) {

@@ -1,3 +1,4 @@
+import { IconArrowRight } from '@tabler/icons-react';
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRightIcon, Button, easeOut, pageVariants, spring, stepVariants } from '../ds';
@@ -169,7 +170,7 @@ export function OnboardingFlow({ onComplete }: { onComplete: (prefs: Preferences
                   >
                     {step === 'ready' ? 'Get started' : 'Continue'}
                     <span className="btn__icon btn__icon--nudge">
-                      <ArrowRightIcon />
+                      {step === 'topic' ? <IconArrowRight stroke={1.5} aria-hidden="true" /> : <ArrowRightIcon />}
                     </span>
                   </motion.span>
                 </AnimatePresence>
